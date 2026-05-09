@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 认知与学习需求调研 - 高级可视化报告</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@2"></script>
+    <style>
+        :root {
+            --bg: #f4f7f8;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --border: #e2e8f0;
+            --chart-color: #6366f1;
+        }
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            margin: 0; 
+            padding: 40px 20px; 
+            line-height: 1.6; 
+        }
+        .max-w { max-width: 1200px; margin: 0 auto; }
+        
+        /* Header */
+        header { text-align: center; margin-bottom: 50px; }
+        h1 { 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            margin-bottom: 10px; 
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; font-weight: 500; }
+        
+        /* Cards */
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            padding: 30px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.02); 
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Insights */
+        .insights { 
+            background: linear-gradient(to right bottom, #ffffff, #f8fafc); 
+            border-left: 5px solid var(--accent); 
+        }
+        .insights h2 { margin-top: 0; color: var(--text-main); font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .insights ul { list-style: none; padding: 0; }
+        .insights li { position: relative; padding-left: 28px; margin-bottom: 16px; font-size: 1.05rem; color: #334155; }
+        .insights li::before { content: '✨'; position: absolute; left: 0; top: 1px; font-size: 1rem; }
+        .insights strong { color: var(--text-main); font-weight: 700; }
+        
+        /* Typography */
+        h3 { font-size: 1.25rem; font-weight: 600; margin-top: 0; margin-bottom: 20px; color: #334155; display: flex; align-items: center; }
+        h3::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--accent); border-radius: 4px; margin-right: 10px; }
+        
+        /* Layout */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+        
+        .chart-wrapper { position: relative; height: 350px; width: 100%; }
+        .chart-wrapper.large { height: 450px; }
+        
+        .footer { text-align: center; color: var(--text-muted); margin-top: 60px; font-size: 0.9rem; padding-top: 30px; border-top: 1px solid var(--border); }
+        
+        /* Section titles */
+        .section-title { width: 100%; text-align: center; margin: 50px 0 30px; font-size: 1.8rem; font-weight: 700; color: #1e293b; }
+    </style>
+</head>
+<body>
+    <div class="max-w">
+        <header>
+            <h1>Vibe Coding 认知与学习需求调研</h1>
+            <div class="subtitle">深度数据可视化与交叉分析报告</div>
+        </header>
+
+        <div class="card insights">
+            <h2>核心洞察 (Key Insights)</h2>
+            <ul>
+                <li><strong>认知基础较好：</strong>超过一半的受访者已“了解粗浅知识也轻度使用过”或“有一定实践经验”，完全“从未听说过”的仅占极少数，用户已具备一定的认知基础。</li>
+                <li><strong>头部工具生态：</strong>主流的聊天/生成式AI模型（如ChatGPT/豆包/Gemini等）和专用辅助工具（Cursor、GitHub Copilot）使用率最高。</li>
+                <li><strong>落地应用为最大痛点：</strong>“缺乏代码知识，看不懂编码工具界面”、“缺乏实际操作经验，不知道如何落地应用”和“缺乏系统性课程”是阻碍使用的三大最主要困难。</li>
+                <li><strong>场景偏好明确：</strong>学习者最期待“进阶 Coding 技巧”和“工具及实际操作”；业务场景高度聚焦于<strong>原型快速验证</strong>和<strong>独立 APP/Web 开发</strong>等强落地属性的方向。</li>
+                <li><strong>难度诉求聚焦进阶实操：</strong>新手人群对<strong>基础级</strong>（75%）和<strong>进阶级</strong>（87.5%）均有强烈诉求，而经验者压倒性地偏好<strong>进阶级</strong>（100%）。整体来看，结合案例实操的进阶课程是双方的最大公约数。</li>
+            </ul>
+        </div>
+
+        <div class="section-title">一、基础维度分析</div>
+        
+        <div class="grid-2">
+            <div class="card">
+                <h3>1. 用户了解程度分布</h3>
+                <div class="chart-wrapper"><canvas id="chartQ1"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>2. 使用过的工具生态</h3>
+                <div class="chart-wrapper"><canvas id="chartQ2"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>3. 遇到的核心痛点困难</h3>
+                <div class="chart-wrapper"><canvas id="chartQ3"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>4. 感兴趣的学习内容</h3>
+                <div class="chart-wrapper"><canvas id="chartQ4"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>5. 重点关注的业务场景</h3>
+                <div class="chart-wrapper"><canvas id="chartQ5"></canvas></div>
+            </div>
+            <div class="card">
+                <h3>6. 期望的课程难度层级</h3>
+                <div class="chart-wrapper"><canvas id="chartQ6"></canvas></div>
+            </div>
+        </div>
+
+        <div class="section-title">二、人群交叉分析 (四象限模型)</div>
+        <p style="text-align: center; color: var(--text-muted); margin-top: -20px; margin-bottom: 40px;">将受众划分为「新手人群」与「有经验人群」，寻找共识区与差异化诉求。</p>
+
+        <div class="card">
+            <h3>1. 痛点与困难交叉分析</h3>
+            <div class="chart-wrapper large"><canvas id="chartCrossQ3"></canvas></div>
+        </div>
+        <div class="card">
+            <h3>2. 感兴趣内容交叉分析</h3>
+            <div class="chart-wrapper large"><canvas id="chartCrossQ4"></canvas></div>
+        </div>
+        <div class="card">
+            <h3>3. 期望难度交叉分析</h3>
+            <div class="chart-wrapper large"><canvas id="chartCrossQ6"></canvas></div>
+        </div>
+
+        <div class="footer">
+            <p>数据更新日期: 2026-05-09 | 样本总量: 17 份 | 内部使用，请勿外传</p>
+        </div>
+    </div>
+
+    <script>
+        // Global defaults for premium look
+        Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
+        Chart.defaults.color = "#64748b";
+        Chart.register(ChartDataLabels);
+        
+        const rawData = {"q1": {"labels": ["\u542c\u8fc7\u4f46\u672a\u5c1d\u8bd5\u8fc7", "\u4e86\u89e3\u7c97\u6d45\u77e5\u8bc6\u4e5f\u8f7b\u5ea6\u4f7f\u7528\u8fc7", "\u6709\u4e00\u5b9a\u5b9e\u8df5\u7ecf\u9a8c", "\u4ece\u672a\u542c\u8bf4\u8fc7"], "data": [41.18, 29.41, 23.53, 5.88]}, "q2": {"labels": ["ChatGPT / \u8c46\u5305 / Gemini \u7b49", "Cursor", "Codex", "Google AI Studio", "Claude Code", "GitHub Copilot", "TRAE", "\u5176\u4ed6"], "data": [76.47, 35.29, 35.29, 35.29, 23.53, 11.76, 11.76, 0.0]}, "q3": {"labels": ["\u7f3a\u4e4f\u4ee3\u7801\u77e5\u8bc6\uff0c\u770b\u4e0d\u61c2\u7f16\u7801\u5de5\u5177\u754c\u9762", "\u7f3a\u4e4f\u7cfb\u7edf\u6027\u8bfe\u7a0b\uff0c\u4e0d\u77e5\u9053\u5982\u4f55\u4e0a\u624b", "\u7f3a\u4e4f\u5b9e\u9645\u64cd\u4f5c\u7ecf\u9a8c\uff0c\u4e0d\u77e5\u9053\u5982\u4f55\u843d\u5730\u5e94\u7528", "\u7f3a\u4e4f\u5de5\u5177\u5957\u4ef6\u53ca\u6a21\u578b\u652f\u6301", "\u4e0d\u6e05\u695a\u5982\u4f55\u63a7\u5236 AI \uff0c\u65e0\u6cd5\u5339\u914d\u8bbe\u8ba1\u98ce\u683c", "\u5176\u4ed6"], "data": [64.71, 58.82, 58.82, 47.06, 47.06, 5.88]}, "q4": {"labels": ["\u8fdb\u9636 Coding \u6280\u5de7", "\u4f01\u4e1a\u5185\u90e8 Vibe Coding \u5de5\u4f5c\u6d41", "\u5de5\u5177\u53ca\u5b9e\u9645\u64cd\u4f5c", "\u57fa\u7840\u6982\u5ff5\u79d1\u666e", "\u5176\u4ed6"], "data": [88.24, 76.47, 76.47, 41.18, 0.0]}, "q5": {"labels": ["\u539f\u578b\u5feb\u901f\u9a8c\u8bc1", "\u72ec\u7acb APP/Web \u5f00\u53d1", "\u4f5c\u54c1\u96c6\u53ca PPT \u5236\u4f5c", "AI \u754c\u9762\u751f\u6210", "\u52a8\u6548/ Branding \u751f\u6210", "\u5176\u4ed6"], "data": [76.47, 70.59, 70.59, 64.71, 52.94, 5.88]}, "q6": {"labels": ["\u8fdb\u9636\u7ea7\uff08\u7ed3\u5408\u6848\u4f8b\u5b9e\u64cd\uff09", "\u57fa\u7840\u7ea7\uff08\u8bb2\u89e3\u6838\u5fc3\u903b\u8f91\uff09", "\u6df1\u5ea6\u7ea7\uff08\u63a2\u8ba8\u524d\u6cbf\u4e0e\u521b\u65b0\uff09", "\u5165\u95e8\u7ea7\uff08\u4ec5\u8bb2\u89e3\u6982\u5ff5\uff09"], "data": [94.12, 41.18, 35.29, 5.88]}, "cross_q3": {"labels": ["\u7f3a\u4e4f\u5de5\u5177\u5957\u4ef6\u53ca\u6a21\u578b\u652f\u6301", "\u7f3a\u4e4f\u7cfb\u7edf\u6027\u8bfe\u7a0b\uff0c\u4e0d\u77e5\u9053\u5982\u4f55\u4e0a\u624b", "\u7f3a\u4e4f\u4ee3\u7801\u77e5\u8bc6\uff0c\u770b\u4e0d\u61c2\u7f16\u7801\u5de5\u5177\u754c\u9762", "\u7f3a\u4e4f\u5b9e\u9645\u64cd\u4f5c\u7ecf\u9a8c\uff0c\u4e0d\u77e5\u9053\u5982\u4f55\u843d\u5730\u5e94\u7528", "\u4e0d\u6e05\u695a\u5982\u4f55\u63a7\u5236 AI \uff0c\u65e0\u6cd5\u5339\u914d\u8bbe\u8ba1\u98ce\u683c", "\u5176\u4ed6"], "beginner": [62.5, 62.5, 62.5, 75.0, 37.5, 0.0], "experienced": [33.33, 55.56, 66.67, 44.44, 55.56, 11.11]}, "cross_q4": {"labels": ["\u57fa\u7840\u6982\u5ff5\u79d1\u666e", "\u5de5\u5177\u53ca\u5b9e\u9645\u64cd\u4f5c", "\u8fdb\u9636 Coding \u6280\u5de7", "\u4f01\u4e1a\u5185\u90e8 Vibe Coding \u5de5\u4f5c\u6d41", "\u5176\u4ed6"], "beginner": [62.5, 100.0, 75.0, 75.0, 0.0], "experienced": [22.22, 55.56, 100.0, 77.78, 0.0]}, "cross_q6": {"labels": ["\u5165\u95e8\u7ea7\uff08\u4ec5\u8bb2\u89e3\u6982\u5ff5\uff09", "\u57fa\u7840\u7ea7\uff08\u8bb2\u89e3\u6838\u5fc3\u903b\u8f91\uff09", "\u8fdb\u9636\u7ea7\uff08\u7ed3\u5408\u6848\u4f8b\u5b9e\u64cd\uff09", "\u6df1\u5ea6\u7ea7\uff08\u63a2\u8ba8\u524d\u6cbf\u4e0e\u521b\u65b0\uff09"], "beginner": [12.5, 75.0, 87.5, 12.5], "experienced": [0.0, 11.11, 100.0, 55.56]}};
+        
+        // Common bar options
+        const commonBarOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    padding: 12,
+                    titleFont: { size: 13 },
+                    bodyFont: { size: 14, weight: 'bold' },
+                    cornerRadius: 8,
+                    displayColors: false
+                },
+                datalabels: {
+                    color: '#334155',
+                    anchor: 'end',
+                    align: 'right',
+                    font: { weight: '600', size: 11 },
+                    formatter: (value) => value + '%'
+                }
+            },
+            scales: {
+                x: { 
+                    max: 100, 
+                    grid: { color: '#f1f5f9', drawBorder: false },
+                    border: { display: false },
+                    ticks: { callback: (value) => value + '%' }
+                },
+                y: { 
+                    grid: { display: false, drawBorder: false },
+                    border: { display: false },
+                    ticks: { color: '#334155', font: { weight: '500' } }
+                }
+            }
+        };
+
+        // Q1 Pie Chart
+        new Chart(document.getElementById('chartQ1'), {
+            type: 'doughnut',
+            data: {
+                labels: rawData.q1.labels,
+                datasets: [{
+                    data: rawData.q1.data,
+                    backgroundColor: ['#6366f1', '#8b5cf6', '#0ea5e9', '#f59e0b', '#ef4444', '#10b981', '#64748b'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true, pointStyle: 'circle' } },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        padding: 12,
+                        cornerRadius: 8,
+                    },
+                    datalabels: {
+                        color: '#ffffff',
+                        font: { weight: 'bold', size: 12 },
+                        formatter: (value) => value > 5 ? value + '%' : '',
+                        textShadowBlur: 4,
+                        textShadowColor: 'rgba(0,0,0,0.3)'
+                    }
+                }
+            }
+        });
+
+        // Function to render Bar Charts with rounded corners
+        const createBarChart = (id, data, colorStart, colorEnd) => {
+            const ctx = document.getElementById(id).getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 400, 0);
+            gradient.addColorStop(0, colorStart);
+            gradient.addColorStop(1, colorEnd);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels.map(l => l.length > 18 ? l.substring(0, 18) + '...' : l),
+                    datasets: [{
+                        data: data.data,
+                        backgroundColor: gradient,
+                        borderRadius: 6,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: commonBarOptions
+            });
+        };
+
+        createBarChart('chartQ2', rawData.q2, '#818cf8', '#6366f1');
+        createBarChart('chartQ3', rawData.q3, '#fca5a5', '#ef4444');
+        createBarChart('chartQ4', rawData.q4, '#6ee7b7', '#10b981');
+        createBarChart('chartQ5', rawData.q5, '#fcd34d', '#f59e0b');
+        createBarChart('chartQ6', rawData.q6, '#c4b5fd', '#8b5cf6');
+
+        // Scatter Charts
+        const createQuadrantScatterChart = (id, data) => {
+            const scatterData = data.labels.map((label, i) => ({
+                x: data.beginner[i],
+                y: data.experienced[i],
+                label: label
+            }));
+
+            new Chart(document.getElementById(id), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: '选项分布',
+                        data: scatterData,
+                        backgroundColor: '#6366f1',
+                        borderColor: '#ffffff',
+                        borderWidth: 2,
+                        pointRadius: 8,
+                        pointHoverRadius: 10,
+                        pointHoverBackgroundColor: '#4f46e5'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: { padding: { top: 30, right: 30, bottom: 10, left: 10 } },
+                    scales: {
+                        x: {
+                            title: { display: true, text: '新手人群占比 (%)', font: {weight: '600', size: 13}, color: '#475569' },
+                            min: -10, max: 110,
+                            grid: { display: false, drawBorder: false },
+                            border: { display: false },
+                            ticks: { callback: (value) => value + '%' }
+                        },
+                        y: {
+                            title: { display: true, text: '经验人群占比 (%)', font: {weight: '600', size: 13}, color: '#475569' },
+                            min: -10, max: 110,
+                            grid: { display: false, drawBorder: false },
+                            border: { display: false },
+                            ticks: { callback: (value) => value + '%' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            padding: 12,
+                            cornerRadius: 8,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            callbacks: {
+                                label: (ctx) => {
+                                    return `${ctx.raw.label} | 新手: ${ctx.raw.x}% | 经验: ${ctx.raw.y}%`;
+                                }
+                            }
+                        },
+                        datalabels: {
+                            color: '#1e293b',
+                            align: 'top',
+                            offset: 8,
+                            font: { size: 12, weight: '600' },
+                            formatter: (value) => value.label.length > 15 ? value.label.substring(0, 14) + '...' : value.label
+                        },
+                        annotation: {
+                            annotations: {
+                                line1: { type: 'line', xMin: 50, xMax: 50, borderColor: '#cbd5e1', borderWidth: 2, borderDash: [6, 6] },
+                                line2: { type: 'line', yMin: 50, yMax: 50, borderColor: '#cbd5e1', borderWidth: 2, borderDash: [6, 6] },
+                                box1: { type: 'box', xMin: 50, xMax: 110, yMin: 50, yMax: 110, backgroundColor: 'rgba(16, 185, 129, 0.04)', borderWidth: 0, drawTime: 'beforeDraw' },
+                                box2: { type: 'box', xMin: -10, xMax: 50, yMin: -10, yMax: 50, backgroundColor: 'rgba(241, 245, 249, 0.5)', borderWidth: 0, drawTime: 'beforeDraw' },
+                                label1: { type: 'label', xValue: 80, yValue: 102, content: '🌟 双高共识区 (核心)', font: {size: 14, weight: 'bold'}, color: '#64748b', backgroundColor: 'rgba(255,255,255,0.7)', borderRadius: 4, padding: 6 },
+                                label2: { type: 'label', xValue: 80, yValue: -2, content: '🌱 新手偏好区', font: {size: 14, weight: 'bold'}, color: '#94a3b8' },
+                                label3: { type: 'label', xValue: 20, yValue: 102, content: '💡 经验者偏好区', font: {size: 14, weight: 'bold'}, color: '#94a3b8' },
+                                label4: { type: 'label', xValue: 20, yValue: -2, content: '💤 双低冷门区', font: {size: 14, weight: 'bold'}, color: '#cbd5e1' }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+
+        createQuadrantScatterChart('chartCrossQ3', rawData.cross_q3);
+        createQuadrantScatterChart('chartCrossQ4', rawData.cross_q4);
+        createQuadrantScatterChart('chartCrossQ6', rawData.cross_q6);
+
+    </script>
+</body>
+</html>
